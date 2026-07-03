@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember &amp; Oak - Fine Dining</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">Ember <span>&amp;</span> Oak</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Reserve</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 2019 &bull; Mumbai</p>
+      <h1 class="hero-title">Where fire meets <em>flavour</em></h1>
+      <p class="hero-sub">Wood-fired cuisine crafted from locally sourced ingredients, served in the heart of Bandra.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu"    class="btn btn-ghost">Explore Menu</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-num">4.9</span>
+      <span class="badge-label">Guest Rating</span>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">12+</span><span class="stat-lbl">Years Experience</span></div>
+    <div class="stat"><span class="stat-num">80+</span><span class="stat-lbl">Menu Items</span></div>
+    <div class="stat"><span class="stat-num">200</span><span class="stat-lbl">Seats Available</span></div>
+    <div class="stat"><span class="stat-num">5&#9733;</span><span class="stat-lbl">Awarded Chef</span></div>
+  </div>
+
+  <!-- MENU SECTION -->
+  <section class="section" id="menu">
+    <div class="section-header">
+      <p class="section-eyebrow">Curated Selections</p>
+      <h2>Our Menu</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab active" data-tab="starters">Starters</button>
+      <button class="tab"        data-tab="mains">Mains</button>
+      <button class="tab"        data-tab="desserts">Desserts</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- GALLERY SECTION (Task 4 - DOM Manipulation) -->
+  <section class="section gallery-section" id="gallery">
+    <div class="section-header">
+      <p class="section-eyebrow">Visual Stories</p>
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery-controls">
+      <button class="btn btn-primary" id="addImgBtn">+ Add Photo</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-id="1">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop" alt="Wood-fired Platter" />
+        <button class="remove-btn" data-id="1">&times;</button>
+        <p>Wood-fired Platter</p>
+      </div>
+      <div class="gallery-item" data-id="2">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Garden Salad" />
+        <button class="remove-btn" data-id="2">&times;</button>
+        <p>Garden Salad</p>
+      </div>
+      <div class="gallery-item" data-id="3">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400&h=300&fit=crop" alt="Ember Lamb Chops" />
+        <button class="remove-btn" data-id="3">&times;</button>
+        <p>Ember Lamb Chops</p>
+      </div>
+      <div class="gallery-item" data-id="4">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop" alt="Chocolate Fondant" />
+        <button class="remove-btn" data-id="4">&times;</button>
+        <p>Chocolate Fondant</p>
+      </div>
+      <div class="gallery-item" data-id="5">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop" alt="Herb Roasted Veggies" />
+        <button class="remove-btn" data-id="5">&times;</button>
+        <p>Herb Roasted Veggies</p>
+      </div>
+      <div class="gallery-item" data-id="6">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&h=300&fit=crop" alt="Seasonal Cocktails" />
+        <button class="remove-btn" data-id="6">&times;</button>
+        <p>Seasonal Cocktails</p>
+      </div>
+      <div class="gallery-item" data-id="7">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop" alt="Fine Dining Table" />
+        <button class="remove-btn" data-id="7">&times;</button>
+        <p>Fine Dining Setup</p>
+      </div>
+      <div class="gallery-item" data-id="8">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop" alt="Pancake Stack" />
+        <button class="remove-btn" data-id="8">&times;</button>
+        <p>Morning Pancakes</p>
+      </div>
+      <div class="gallery-item" data-id="9">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Wood Fired Pizza" />
+        <button class="remove-btn" data-id="9">&times;</button>
+        <p>Wood-fired Pizza</p>
+      </div>
+    </div>
+
+    <!-- Add Image Modal -->
+    <div class="modal-overlay" id="addImgModal">
+      <div class="modal">
+        <h3>Add a Photo</h3>
+        <label>Photo Title</label>
+        <input type="text" id="newImgTitle" placeholder="e.g. Truffle Pasta" />
+        <label style="margin-top:0.8rem;">Image URL <span style="color:#7a6e60;font-size:0.75rem;">(paste any image link)</span></label>
+        <input type="text" id="newImgUrl" placeholder="https://images.unsplash.com/..." />
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="confirmAddImg">Add Photo</button>
+          <button class="btn btn-ghost"   id="cancelAddImg">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TO-DO LIST (Task 4 - DOM Manipulation) -->
+  <section class="section todo-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Plan Your Visit</p>
+      <h2>My Dining To-Do</h2>
+    </div>
+    <div class="todo-wrapper">
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" placeholder="Add a dish or note e.g. Try the tasting menu" />
+        <button class="btn btn-primary" id="addTodoBtn">Add</button>
+      </div>
+      <ul id="todoList"></ul>
+      <p class="todo-empty" id="todoEmpty">Nothing here yet - start planning!</p>
+    </div>
+  </section>
+
+  <!-- CONTACT / RESERVATION FORM (Task 1 + Task 2) -->
+  <section class="section contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-eyebrow">Come Join Us</p>
+      <h2>Reserve a Table</h2>
+    </div>
+    <div class="contact-layout">
+
+      <div class="contact-info">
+        <h3>Visit Us</h3>
+        <p>14 Hill Road, Bandra West, Mumbai 400050</p>
+        <p>+91 98765 43210</p>
+        <p>hello@emberandoak.in</p>
+        <p>Tue - Sun : 12:00 PM to 11:00 PM</p>
+      </div>
+
+      <!-- Contact Form - Task 1: HTML form with input types -->
+      <form class="contact-form" id="contactForm" novalidate>
+
+        <div class="form-group">
+          <label for="fname">Full Name <span class="required">*</span></label>
+          <input type="text" id="fname" name="fname" placeholder="Aditi Sharma" />
+          <span class="error-msg" id="fnameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="aditi@example.com" />
+          <span class="error-msg" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="text" id="phone" name="phone" placeholder="+91 98765 43210" />
+          <span class="error-msg" id="phoneError"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Guests <span class="required">*</span></label>
+            <select id="guests" name="guests">
+              <option value="">Select</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6+">6+</option>
+            </select>
+            <span class="error-msg" id="guestsError"></span>
+          </div>
+          <div class="form-group">
+            <label for="date">Date <span class="required">*</span></label>
+            <input type="date" id="date" name="date" />
+            <span class="error-msg" id="dateError"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Special Requests</label>
+          <textarea id="message" name="message" rows="3" placeholder="Dietary needs, celebrations, seating preferences..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Confirm Reservation</button>
+
+        <div class="form-success" id="formSuccess">
+          Thank you! Your reservation request has been received. We will confirm via email shortly.
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-brand">Ember <span>&amp;</span> Oak</p>
+    <p class="footer-copy">&copy; 2026 Ember &amp; Oak Fine Dining. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
